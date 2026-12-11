@@ -1,0 +1,52 @@
+<div class="row shadow-md py-4 px-6 bg-primary-ui-card rounded">
+  <div *ngIf="showThumbnails" class="col-3 col-md-2 px-2">
+    <div class="d-flex">
+      <ds-badges *ngIf="showLabel" [object]="dso" [context]="context" [showAccessStatus]="true"></ds-badges>
+    </div>
+    <a *ngIf="linkType !== linkTypes.None" [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'"
+      [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null" [routerLink]="[itemPageRoute]"
+      class="dont-break-out" role="link" tabindex="-1">
+      <ds-thumbnail [thumbnail]="dso?.thumbnail | async" [limitWidth]="true">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHbvIKejmpdC8tETfMQHUFEiqQSdTNk6r6BFkAy2SYNg&s=10" />
+      </ds-thumbnail>
+    </a>
+    <span *ngIf="linkType === linkTypes.None" class="dont-break-out">
+      <ds-thumbnail [thumbnail]="dso?.thumbnail | async" [limitWidth]="true">
+      </ds-thumbnail>
+    </span>
+  </div>
+  <div [class]="showThumbnails ? 'col-9 col-md-10 d-flex flex-column' : 'col-md-12 d-flex flex-column'">
+    <!-- <ds-truncatable [id]="dso.id" *ngIf="object !== undefined && object !== null"> -->
+    <div><a *ngIf="linkType !== linkTypes.None" [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'"
+        [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null" [routerLink]="[itemPageRoute]"
+        class="lead item-list-title dont-break-out d-block mb-1" [innerHTML]="dsoTitle" role="link" tabindex="0"></a>
+      <span *ngIf="linkType === linkTypes.None" class="lead item-list-title fw-semibold dont-break-out d-block mb-1"
+        [innerHTML]="dsoTitle"></span>
+      <div class="row row-gap-2 px-2">
+        <ds-truncatable-part [id]="dso.id" [minLines]="1">
+          <div *ngIf="firstMetadataValue('dc.publisher') || firstMetadataValue('dc.date.issued')" class="mb-1">
+            <b>Editorial: </b> (<span *ngIf="firstMetadataValue('dc.publisher') as publisher"
+              class="item-list-publisher" [innerHTML]="publisher"></span>
+            <span *ngIf="firstMetadataValue('dc.publisher') && firstMetadataValue('dc.date.issued')">, </span>
+            <span *ngIf="firstMetadataValue('dc.date.issued') as dateIssued" class="item-list-date"
+              [innerHTML]="dateIssued"></span>)
+          </div>
+          <div
+            *ngIf="allMetadataValues(['dc.contributor.author', 'dc.creator', 'dc.contributor.*'], undefined).length > 0"
+            class="item-list-authors">
+            <b>Autor(es): </b>
+            <span
+              *ngFor="let author of allMetadataValues(['dc.contributor.author', 'dc.creator', 'dc.contributor.*'], true); let last=last;">
+              <span [innerHTML]="author"></span>
+              <span *ngIf="!last">; </span>
+            </span>
+          </div>
+        </ds-truncatable-part>
+      </div>
+    </div>
+    <div class="mt-auto pt-2">
+        <ds-button-component />
+    </div>
+  </div>
+</div>

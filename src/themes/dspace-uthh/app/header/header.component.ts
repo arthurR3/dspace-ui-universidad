@@ -11,7 +11,6 @@ import { HeaderComponent as BaseComponent } from '../../../../app/header/header.
 import { ThemedSearchNavbarComponent } from '../../../../app/search-navbar/themed-search-navbar.component';
 import { ThemedAuthNavMenuComponent } from '../../../../app/shared/auth-nav-menu/themed-auth-nav-menu.component';
 import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-navbar/impersonate-navbar.component';
-
 @Component({
   selector: 'ds-themed-header',
   styleUrls: ['header.component.scss'],
@@ -26,7 +25,8 @@ import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-n
     RouterLink,
     ThemedLangSwitchComponent,
     TranslateModule,
-    ThemedSearchNavbarComponent
+    ThemedSearchNavbarComponent,
+    ThemedAuthNavMenuComponent
 ],
 })
 export class HeaderComponent extends BaseComponent implements OnInit {

@@ -5,7 +5,7 @@
 //UPDATE: AGOSTO 2026
 //DESARRILLADOR: ING. JOSE ARTURO C
 @import '../../../styles/_global-styles.scss';
-
+@import url('https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap');
 .my-cs {
   /* CORREGIR ESTE PARA EL HOME.PAGE*/
   /* background-color: color-mix(in srgb, var(--ds-background-secondary-color) 73%, transparent); */
@@ -32,4 +32,11 @@
   .h4 {
     font-size: 1.1rem
   }
+}
+
+ds-search-results h1 {
+   font-family: 'Playpen Sans', cursive;
+  font-weight: 500;
+  font-size: 1.8rem;
+  color: var(--ds-background-primary-color);
 }

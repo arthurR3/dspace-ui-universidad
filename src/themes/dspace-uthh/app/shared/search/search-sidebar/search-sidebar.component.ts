@@ -24,10 +24,10 @@ import { ViewModeSwitchComponent } from '../../../../../../app/shared/view-mode-
 
 @Component({
   selector: 'ds-themed-search-sidebar',
-  styleUrls: ['./search-sidebar.component.scss'],
-  //styleUrls: ['../../../../../../app/shared/search/search-sidebar/search-sidebar.component.scss'],
-  templateUrl: './search-sidebar.component.html',
-  //templateUrl: '../../../../../../app/shared/search/search-sidebar/search-sidebar.component.html',
+  //styleUrls: ['./search-sidebar.component.scss'],
+  styleUrls: ['../../../../../../app/shared/search/search-sidebar/search-sidebar.component.scss'],
+  //templateUrl: './search-sidebar.component.html',
+  templateUrl: '../../../../../../app/shared/search/search-sidebar/search-sidebar.component.html',
   providers: [
     {
       provide: SEARCH_CONFIG_SERVICE,

@@ -41,7 +41,7 @@
       </div> -->
       <ng-content select="[searchContentTop]"></ng-content>
        @if (inPlaceSearch) {
-      <ds-search-results
+      <ds-themed-search-results
         [searchResults]="resultsRD$ | async"
         [searchConfig]="searchOptions$ | async"
         [configuration]="(currentConfiguration$ | async)"
@@ -54,7 +54,10 @@
         [showThumbnails]="showThumbnails"
         (contentChange)="onContentChange($event)"
         (deselectObject)="deselectObject.emit($event)"
-      (selectObject)="selectObject.emit($event)"></ds-search-results>
+      (selectObject)="selectObject.emit($event)"
+      [searchOptions]="(searchOptions$ | async)"
+    [sortOptionsList]="(sortOptionsList$ | async)" [currentSortOption]="(currentSortOptions$ | async)"
+      ></ds-themed-search-results>
     }
     </div>
   </div>
