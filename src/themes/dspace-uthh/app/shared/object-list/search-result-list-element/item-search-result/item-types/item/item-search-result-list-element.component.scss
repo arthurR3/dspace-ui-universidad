@@ -1,0 +1,21 @@
+@import '../../../../../../../styles/_global-styles.scss';
+@import '../../../../../../../../../app/shared/object-list/search-result-list-element/item-search-result/item-types/item/item-search-result-list-element.component.scss';
+
+
+.bg-primary-ui-card {
+  background-color: color-mix(in srgb, #9C223C 10%, transparent) !important;
+  border: 1px solid #D1D5DB;
+  border-radius: 16px;
+}
+
+.item-list-title {
+    color: var(--ds-background-secondary-dark-color);
+    font-size: 24px;
+    font-family: Lato, sans-serif;
+}
+
+:host ::ng-deep .badge-info {
+  background-color: var(--ds-background-primary-color) ;
+  color: white;
+  font-weight: normal;
+}
